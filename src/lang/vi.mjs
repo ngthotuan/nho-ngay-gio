@@ -84,6 +84,7 @@ export default {
 
   /** Under pictures that have no version in the page's language yet (static/img/<code>/). */
   pictureNote: 'Ảnh chụp từ ứng dụng bản tiếng Việt.',
+  videoNote: 'Đoạn phim quay ứng dụng bằng tiếng Việt.',
 
   hero: {
     title: ['Cùng một ngày giỗ,', 'mỗi năm rơi vào', 'một ngày khác'],

@@ -52,6 +52,12 @@ function asset(t, folder, name) {
   const file = `${folder}/${t.code}/${name}`;
   return existsSync(path.join(HERE, 'static', file)) ? file : `${folder}/${name}`;
 }
+/** The size of a lossy WebP, from its header: the pictures of each language have their own shape. */
+function webpSize(file) {
+  const bytes = readFileSync(path.join(HERE, 'static', file));
+  if (bytes.toString('latin1', 12, 16) !== 'VP8 ') throw new Error(`${file} is not a lossy WebP`);
+  return { width: bytes.readUInt16LE(26) & 0x3fff, height: bytes.readUInt16LE(28) & 0x3fff };
+}
 /** The shared pictures show the app in Vietnamese; say so under them in another language. */
 const pictureNote = (t, ...names) =>
   t !== own && names.some(([folder, name]) => asset(t, folder, name) === `${folder}/${name}`) ? `<p class="nho ghi-anh">${t.pictureNote}</p>` : '';
@@ -128,8 +134,10 @@ const options = (items, chosen) =>
 function homeBody(t, link) {
   const cal = t.calendar();
   const { hero: h, yearPicture: y, reminders: r, cases: c, film: f, privacyTeaser: p, closing } = t;
-  const image = (name, width, height, alt, more = '') =>
-    `<img src="${link(asset(t, 'img', name))}" width="${width}" height="${height}" alt="${esc(alt)}" loading="lazy" decoding="async"${more}>`;
+  const image = (name, alt, more = '') => {
+    const { width, height } = webpSize(asset(t, 'img', name));
+    return `<img src="${link(asset(t, 'img', name))}" width="${width}" height="${height}" alt="${esc(alt)}" loading="lazy" decoding="async"${more}>`;
+  };
   const count = (n) => Array.from({ length: n }, (_, i) => i + 1);
 
   const hero = `<section class="tuong">
@@ -168,8 +176,8 @@ function homeBody(t, link) {
 
   const yearPicture = `<section class="ca-nam">
   <div class="hai-to">
-    ${image('lich-nam-2.webp', 900, 1240, y.secondAlt, ' class="to-sau"')}
-    ${image('lich-nam-1.webp', 900, 1405, y.firstAlt, ' class="to-truoc"')}
+    ${image('lich-nam-2.webp', y.secondAlt, ' class="to-sau"')}
+    ${image('lich-nam-1.webp', y.firstAlt, ' class="to-truoc"')}
   </div>
   <div class="loi">
     <h2>${y.title}</h2>
@@ -214,13 +222,14 @@ function homeBody(t, link) {
   <div class="loi">
     <h2>${f.title}</h2>
     <p>${f.text}</p>
-    ${pictureNote(t, ['video', 'gioi-thieu.mp4'], ['img', 'them.webp'], ['img', 'chi-tiet.webp'])}
+    ${pictureNote(t, ['img', 'them.webp'], ['img', 'chi-tiet.webp'])}
+    ${t !== own && asset(t, 'video', 'gioi-thieu.mp4') === 'video/gioi-thieu.mp4' ? `<p class="nho ghi-anh">${t.videoNote}</p>` : ''}
   </div>
   <video controls muted playsinline preload="none" poster="${link(asset(t, 'img', 'video.webp'))}" width="1080" height="1920" aria-label="${esc(f.videoLabel)}">
     <source src="${link(asset(t, 'video', 'gioi-thieu.mp4'))}" type="video/mp4">
   </video>
-  <figure class="man-1">${image('them.webp', 720, 987, f.addAlt)}<figcaption>${f.addCaption}</figcaption></figure>
-  <figure class="man-2">${image('chi-tiet.webp', 720, 1040, f.detailAlt)}<figcaption>${f.detailCaption}</figcaption></figure>
+  <figure class="man-1">${image('them.webp', f.addAlt)}<figcaption>${f.addCaption}</figcaption></figure>
+  <figure class="man-2">${image('chi-tiet.webp', f.detailAlt)}<figcaption>${f.detailCaption}</figcaption></figure>
 </section>`;
 
   const privacy = `<section class="rieng">

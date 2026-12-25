@@ -83,6 +83,7 @@ export default {
   },
 
   pictureNote: 'The screens shown are from the Vietnamese version of the app.',
+  videoNote: 'The video shows the app in Vietnamese.',
 
   hero: {
     title: ['One death anniversary,', 'a different date', 'every year'],
@@ -98,8 +99,8 @@ export default {
     title: 'The giỗ calendar for the year, sent to the family chat',
     text: ['The app turns your list into a picture: solar date, weekday, name and lunar date, in print large enough for grandparents.', 'Relatives at home or abroad only need to open the picture. There is nothing for them to install.'],
     fiction: 'The names in the pictures are made up.',
-    firstAlt: 'Giỗ calendar picture for Đinh Mùi 2027, in Vietnamese: each solar date with its weekday, name and lunar date',
-    secondAlt: 'Second calendar picture, in Vietnamese: the anniversaries from lunar month 10 to month 12',
+    firstAlt: 'Giỗ calendar picture for 2027 (Đinh Mùi): each solar date with its weekday, name and lunar date',
+    secondAlt: 'Second calendar picture: the anniversaries from lunar month 4 to month 9',
   },
 
   reminders: {
@@ -123,9 +124,9 @@ export default {
     title: 'See the app at work',
     text: 'Under 30 seconds, no sound: adding an anniversary, making the year’s calendar picture and receiving a reminder. Recorded on an Android phone.',
     videoLabel: `Video introducing ${NAME}, with captions in the picture`,
-    addAlt: 'The screen for adding an anniversary, in Vietnamese: day 15, month 7 is chosen and the next one shows as Monday, 16 August 2027',
+    addAlt: 'The screen for adding an anniversary: day 15, month 7 is chosen and the next one shows as Monday, 16 August 2027',
     addCaption: 'Enter the lunar date and see the next anniversary at once',
-    detailAlt: 'The detail screen, in Vietnamese: the next anniversary and a box explaining why it falls on day 29',
+    detailAlt: 'The detail screen: the next anniversary and a box explaining why it falls on day 29',
     detailCaption: 'A page for each person, with explanations',
   },
 
