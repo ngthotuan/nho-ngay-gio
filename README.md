@@ -29,7 +29,7 @@ Mỗi lần đẩy lên `main`, GitHub Actions dựng trang, kiểm rồi đăng
 | Kiểu dáng | `src/style.css` |
 | Màu, ảnh, video, bảng ngày âm, lời chính sách (`src/policy/`) | lấy từ ứng dụng bằng `npm run sync` |
 
-Để trống `playUrl` hoặc `appStoreUrl` thì trang ghi "Sắp có"; điền vào thì thành nút cài. Riêng Google Play, nút chỉ hiện khi trang của ứng dụng trên đó đã mở; mỗi lần dựng đều kiểm lại. Email không nằm trong repo vì repo công khai, và trên trang chỉ hiện khi người xem bấm.
+Để trống `playUrl` hoặc `appStoreUrl` thì trang ghi "Sắp có"; điền vào thì thành nút cài. Riêng Google Play, nút chỉ hiện khi trang của ứng dụng trên đó đã mở; mỗi lần dựng đều kiểm lại. `comingVersion` là phiên bản có tiếng Anh nhưng chưa lên Google Play: trang ghi một dòng báo trước; phiên bản đó mở rồi thì để trống. Email không nằm trong repo vì repo công khai, và trên trang chỉ hiện khi người xem bấm.
 
 ## Ảnh riêng cho một ngôn ngữ
 

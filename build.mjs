@@ -12,7 +12,7 @@ const HERE = import.meta.dirname;
 const OUT = path.join(HERE, 'dist');
 const read = (file) => readFileSync(path.join(HERE, file), 'utf8');
 const table = JSON.parse(read('src/lich-am.json'));
-const { publisher, siteUrl, playUrl, appStoreUrl, demo } = config;
+const { publisher, siteUrl, playUrl, appStoreUrl, comingVersion, demo } = config;
 const NAME = 'Nhớ Ngày Giỗ';
 const BASE = new URL(siteUrl).pathname;
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
@@ -43,7 +43,7 @@ const store = (t) => {
   const links = [[playOpen && playUrl, 'Google Play'], [appStoreUrl, 'App Store']];
   const ready = links.filter(([url]) => url).map(([url, name]) => `<a class="nut" href="${esc(url)}">${t.store.install(name)}</a>`);
   const soon = links.filter(([url]) => !url).map(([, name]) => name);
-  return `<div class="tai-ve">${ready.join('')}${soon.length ? `<p class="sap-co">${t.store.soon(soon)}</p>` : ''}</div>`;
+  return `<div class="tai-ve">${ready.join('')}${soon.length ? `<p class="sap-co">${t.store.soon(soon)}</p>` : ''}${comingVersion ? `<p class="ban-moi">${t.store.coming(comingVersion)}</p>` : ''}</div>`;
 };
 
 // ---------------------------------------------------------------- Pictures

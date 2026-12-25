@@ -79,6 +79,7 @@ export default {
   store: {
     install: (name) => `Install from ${name}`,
     soon: (names) => `Coming soon to ${names.map((n) => (n === 'App Store' ? 'the App Store' : n)).join(' and ')}`,
+    coming: (version) => `On Google Play in Vietnam today. English and more countries come soon, with version ${version}.`,
   },
 
   pictureNote: 'The screens shown are from the Vietnamese version of the app.',

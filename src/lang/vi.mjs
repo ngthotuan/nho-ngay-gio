@@ -78,6 +78,8 @@ export default {
   store: {
     install: (name) => `Cài từ ${name}`,
     soon: (names) => `Sắp có trên ${names.join(' và ')}`,
+    // Shown while comingVersion is set in site.config.json.
+    coming: (version) => `Tiếng Anh có từ phiên bản ${version}, sắp lên Google Play.`,
   },
 
   /** Under pictures that have no version in the page's language yet (static/img/<code>/). */
