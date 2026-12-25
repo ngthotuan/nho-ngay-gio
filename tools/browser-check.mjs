@@ -96,7 +96,7 @@ try {
       out.push('scrolls sideways, ' + page.scrollWidth + ' px: ' + wide.map((e) => e.tagName + '.' + e.className + ' ' + e.textContent.trim().slice(0, 20)).join('; '));
     }
     for (const image of document.images) if (!image.naturalWidth) out.push('picture missing: ' + image.src);
-    for (const e of document.querySelectorAll('button, select, .nut, nav a, h1, h2, h3, dt, .cac-nam span')) {
+    for (const e of document.querySelectorAll('button, select, .nut, nav a, h1, h2, h3, dt, td, .cac-nam span, .so, .thu, .dau-to span, .am span, .ten-lich')) {
       const box = e.getBoundingClientRect();
       if (!box.width || getComputedStyle(e).clipPath !== 'none') continue;
       const name = e.tagName.toLowerCase() + ' "' + e.textContent.trim().slice(0, 24) + '"';
@@ -149,6 +149,7 @@ try {
     await expect(`${timezoneId}, first`, 'Tháng 2 | 2027 | 17 | Thứ Tư | 12 tháng Giêng');
     await run('document.querySelectorAll(".cac-nam button")[1].click()');
     await expect(`${timezoneId}, 2028`, 'Tháng 2 | 2028 | 6 | Chủ Nhật | 12 tháng Giêng');
+    if (!(await run('document.querySelector(".ghi-chu").textContent')).includes('Sớm hơn năm trước 11 ngày.')) say(`${timezoneId}: wrong distance to the year before`);
     await run('document.querySelector("[data-thu=\\"30/6\\"]").click()');
     await expect(`${timezoneId}, day 30 of a short month`, 'Tháng 8 | 2027 | 1 | Chủ Nhật | 29 tháng Sáu');
   }

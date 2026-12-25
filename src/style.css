@@ -27,8 +27,8 @@ mark { background: #ffe58a; color: #000; }
 .hien-email:hover { background: var(--accent); color: var(--on-accent); }
 a[href^='mailto:'] { overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.bo-qua { position: absolute; left: 12px; top: -80px; z-index: 9; background: var(--surface); padding: 12px 18px; border-radius: 0 0 10px 10px; }
-.bo-qua:focus { top: 0; }
+.bo-qua { position: absolute; left: 12px; top: 0; transform: translateY(-110%); z-index: 9; background: var(--surface); padding: 12px 18px; border-radius: 0 0 10px 10px; }
+.bo-qua:focus { transform: none; }
 main > section { padding: var(--khoang) max(var(--le), calc((100% - var(--rong)) / 2)); }
 .loi { display: grid; gap: 20px; max-width: 34rem; align-content: start; }
 .nho { font-size: 1.0625rem; color: var(--text-secondary); }
@@ -153,7 +153,7 @@ main > .xem-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0,
 .van-ban > article { grid-column: 2; }
 .van-ban h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.2vw, 2.875rem); }
 .van-ban article h1 { margin-bottom: 24px; }
-.van-ban article h2:first-child { margin-top: 0; }
+.van-ban article > h2:first-child, .van-ban article > section:first-child > h2 { margin-top: 0; }
 .van-ban h2 { font-size: 1.5rem; line-height: 1.45; margin: 48px 0 14px; scroll-margin-top: 24px; }
 .van-ban article p, .van-ban article ul, .van-ban article ol { margin-bottom: 16px; }
 .van-ban article li { margin-bottom: 10px; }
@@ -220,7 +220,7 @@ td:first-child { font-weight: 600; min-width: 9em; }
   .ngay-nhac .la { width: 76px; font-size: 2rem; }
   .la small { font-size: 0.9375rem; }
   .loi-nhac { padding: 14px 16px; }
-  .bang td, .bang th { display: block; border: 0; padding: 0; }
+  .bang td, .bang th { display: block; min-width: 0; border: 0; padding: 0; overflow-wrap: anywhere; }
   .bang tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--divider); }
   .bang thead { position: absolute; clip-path: inset(50%); }
 }
