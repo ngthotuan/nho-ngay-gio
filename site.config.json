@@ -2,7 +2,7 @@
   "siteUrl": "https://ngthotuan.github.io/nho-ngay-gio/",
   "playUrl": "https://play.google.com/store/apps/details?id=dev.nttuan.nhongaygio",
   "appStoreUrl": "",
-  "comingVersion": "1.1",
+  "comingVersion": "",
   "publisher": { "name": "Tuan Nguyen Tho", "policyDate": "26/12/2026", "address": "" },
   "calendarYears": [2026, 2050],
   "demo": { "day": 12, "month": 1, "fromYear": 2027, "count": 5 }
