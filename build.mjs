@@ -4,6 +4,7 @@ import path from 'node:path';
 
 import { config, missing } from './src/config.mjs';
 import { MONTHS, dayMonth, memorial, weekday } from './src/gio.js';
+import { isOpen } from './src/store-open.mjs';
 
 const HERE = import.meta.dirname;
 const OUT = path.join(HERE, 'dist');
@@ -22,8 +23,15 @@ const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').re
 const hidden = Buffer.from(publisher.email).toString('base64').split('').reverse().join('');
 const mail = publisher.email && `<button type="button" class="hien-email" data-thu-tu="${hidden}">Bấm để xem email</button><noscript> (cần bật JavaScript)</noscript>`;
 const LATER = 'Email liên hệ sẽ được ghi ở đây trước khi ứng dụng phát hành.';
+// On GitHub an unclear answer stops the build, so the page already published stays as it is.
+const playOpen = await isOpen(playUrl).catch((error) => {
+  if (process.env.GITHUB_ACTIONS) throw error;
+  console.log(error.message);
+  return false;
+});
+console.log(`Google Play page: ${playOpen ? 'open, button shown' : 'not open yet, no button'}`);
 const store = () => {
-  const links = [[playUrl, 'Google Play'], [appStoreUrl, 'App Store']];
+  const links = [[playOpen && playUrl, 'Google Play'], [appStoreUrl, 'App Store']];
   const ready = links.filter(([url]) => url).map(([url, name]) => `<a class="nut" href="${esc(url)}">Cài từ ${name}</a>`);
   const soon = links.filter(([url]) => !url).map(([, name]) => name).join(' và ');
   return `<div class="tai-ve">${ready.join('')}${soon ? `<p class="sap-co">Sắp có trên ${soon}</p>` : ''}</div>`;

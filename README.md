@@ -26,7 +26,7 @@ Mỗi lần đẩy lên `main`, GitHub Actions dựng trang, kiểm rồi đăng
 | Kiểu dáng | `src/style.css` |
 | Màu, ảnh, video, bảng ngày âm, lời chính sách | lấy từ ứng dụng bằng `npm run sync` |
 
-Để trống `playUrl` hoặc `appStoreUrl` thì trang ghi "Sắp có"; điền vào thì thành nút cài. Email không nằm trong repo vì repo công khai, và trên trang chỉ hiện khi người xem bấm.
+Để trống `playUrl` hoặc `appStoreUrl` thì trang ghi "Sắp có"; điền vào thì thành nút cài. Riêng Google Play, nút chỉ hiện khi trang của ứng dụng trên đó đã mở: mỗi 6 giờ GitHub Actions dựng lại và kiểm một lần. Nút đã hiện thì bỏ phần `schedule` trong workflow Site. Email không nằm trong repo vì repo công khai, và trên trang chỉ hiện khi người xem bấm.
 
 ## Chạy trên máy
 
