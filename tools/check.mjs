@@ -5,7 +5,7 @@ import path from 'node:path';
 
 import { memorial } from '../src/gio.js';
 import { appPath, config, missing } from '../src/config.mjs';
-import { appSource } from './app-source.mjs';
+import { appSource, policySource } from './app-source.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..');
 const DOCS = path.join(SITE, 'dist');
@@ -52,9 +52,11 @@ if (existsSync(path.join(APP, 'src/domain'))) {
     compared += 1;
   }
   console.log(`${compared} dates compared with the app`);
-  const words = (s) => s.replace(/<h2>|<\/?[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  const policy = readFileSync(path.join(APP, 'docs/phat-hanh/chinh-sach-rieng-tu.html'), 'utf8').match(/<body>([\s\S]*)<\/body>/)[1];
-  if (words(policy) !== words(readFileSync(path.join(SITE, 'src/chinh-sach.html'), 'utf8'))) problems.push('src/chinh-sach.html differs from the app: run npm run sync');
+  if (policySource(APP) !== readFileSync(path.join(SITE, 'src/chinh-sach.html'), 'utf8')) problems.push('src/chinh-sach.html differs from the app: run npm run sync');
+  const { publisher } = appSource(APP)('src/config');
+  for (const key of Object.keys(publisher)) {
+    if (config.publisher[key] && config.publisher[key] !== publisher[key]) problems.push(`publisher.${key} differs from the app`);
+  }
 } else console.log('app not found: dates and policy not compared');
 
 const lastYear = Math.max(...Object.keys(JSON.parse(readFileSync(path.join(SITE, 'src/lich-am.json'), 'utf8'))).map(Number));

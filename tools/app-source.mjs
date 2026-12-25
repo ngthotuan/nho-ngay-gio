@@ -3,6 +3,17 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
+/** The app's policy with its publisher details as blanks again: this repository is public. */
+export function policySource(root) {
+  const { publisher } = appSource(root)('src/config');
+  let body = readFileSync(path.join(root, 'docs/phat-hanh/chinh-sach-rieng-tu.html'), 'utf8').match(/<body>([\s\S]*)<\/body>/)[1].trim();
+  const labels = { name: 'TÊN NHÀ PHÁT TRIỂN', email: 'EMAIL LIÊN HỆ', policyDate: 'NGÀY HIỆU LỰC', address: 'ĐỊA CHỈ' };
+  for (const [key, label] of Object.entries(labels)) {
+    if (publisher[key]) body = body.replaceAll(publisher[key], `<mark>[${label}]</mark>`);
+  }
+  return `${body}\n`;
+}
+
 export function appSource(root) {
   const ts = createRequire(path.join(root, 'package.json'))('typescript');
   const cache = new Map();

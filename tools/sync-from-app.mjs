@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { appPath, config } from '../src/config.mjs';
-import { appSource } from './app-source.mjs';
+import { appSource, policySource } from './app-source.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..');
 const APP = path.resolve(process.argv[2] ?? appPath);
@@ -45,8 +45,7 @@ for (let year = first; year <= last; year += 1) {
 writeFileSync(path.join(SITE, 'src/lich-am.json'), `${JSON.stringify(years).replaceAll('},"', '},\n"')}\n`);
 
 // The policy, word for word.
-const policy = readFileSync(path.join(APP, 'docs/phat-hanh/chinh-sach-rieng-tu.html'), 'utf8');
-writeFileSync(path.join(SITE, 'src/chinh-sach.html'), `${policy.match(/<body>([\s\S]*)<\/body>/)[1].trim()}\n`);
+writeFileSync(path.join(SITE, 'src/chinh-sach.html'), policySource(APP));
 
 // Pictures.
 const webp = (from, to, args) => run('cwebp', ['-quiet', '-q', '86', ...args, from, '-o', out('img', to)]);
