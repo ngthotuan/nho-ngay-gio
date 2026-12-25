@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { appPath, config } from '../src/config.mjs';
+import { LANGUAGES } from '../src/lang/index.mjs';
 import { appSource, policySource } from './app-source.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..');
@@ -28,7 +29,7 @@ const lunar = load('src/lunar');
 const value = (r) => { if (!r.ok) throw new Error(r.reason); return r.value; };
 const iso = (d) => [d.year, d.month, d.day].map((n) => String(n).padStart(2, '0')).join('-');
 const [first, last] = config.calendarYears;
-const { can, chi } = load('src/strings').strings.calendar;
+const { can, chi } = load('src/strings/vi').vi.calendar;
 const years = {};
 for (let year = first; year <= last; year += 1) {
   const leap = value(lunar.getLeapMonth(year));
@@ -43,9 +44,6 @@ for (let year = first; year <= last; year += 1) {
   years[year] = { name: `${can[cc.can]} ${chi[cc.chi]}`, months };
 }
 writeFileSync(path.join(SITE, 'src/lich-am.json'), `${JSON.stringify(years).replaceAll('},"', '},\n"')}\n`);
-
-// The policy, word for word.
-writeFileSync(path.join(SITE, 'src/chinh-sach.html'), policySource(APP));
 
 // Pictures.
 const webp = (from, to, args) => run('cwebp', ['-quiet', '-q', '86', ...args, from, '-o', out('img', to)]);
@@ -64,4 +62,8 @@ const video = path.join(APP, 'dist/video/nho-ngay-gio-gioi-thieu.mp4');
 run('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-c', 'copy', '-movflags', '+faststart', out('video/gioi-thieu.mp4')]);
 run('ffmpeg', ['-loglevel', 'error', '-y', '-ss', '1', '-i', video, '-frames:v', '1', '-vf', 'scale=720:-2', POSTER]);
 run('cwebp', ['-quiet', '-q', '84', POSTER, '-o', out('img/video.webp')]);
+// The policy in every language of the site, word for word. Last, so that a language the app does
+// not have yet leaves everything else synced.
+mkdirSync(path.join(SITE, 'src/policy'), { recursive: true });
+for (const code of LANGUAGES) writeFileSync(path.join(SITE, `src/policy/${code}.html`), policySource(APP, code));
 console.log(`synced from ${path.relative(SITE, APP)}`);

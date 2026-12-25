@@ -1,8 +1,7 @@
 // The memorial in one lunar year, read from the month table (src/lich-am.json). Same rules as the
 // app: the regular month of a repeated pair, and day 29 when the month has no day 30.
 // tools/check.mjs compares every date with the app's own calculation.
-export const MONTHS = ['Giêng', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Mười Một', 'Chạp'];
-export const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+// No words here: each language words the result in src/lang/.
 const DAY = 86400000;
 
 export function memorial(table, day, month, year) {
@@ -37,29 +36,4 @@ export function nextLeapMonth(table, day, from) {
     if (leap && memorial(table, day, leap[0], Number(year)).date.getTime() >= Date.parse(from)) return leap[0];
   }
   return null;
-}
-
-const two = (n) => String(n).padStart(2, '0');
-export const dayMonth = (date) => `${two(date.getUTCDate())}/${two(date.getUTCMonth() + 1)}`;
-export const weekday = (date) => WEEKDAYS[date.getUTCDay()];
-
-/** What is worth knowing about this year's date. */
-export function note(m, previous) {
-  const name = `tháng ${MONTHS[m.month - 1]}`;
-  if (m.lunarDay !== m.askedDay) {
-    return `Năm ${m.yearName}, ${name} chỉ có ${m.lunarDay} ngày, nên giỗ vào ngày ${m.lunarDay}.`;
-  }
-  if (m.twoMonths) {
-    return `Năm ${m.yearName} có hai ${name}. Ứng dụng tính theo tháng thường, nhà có lệ khác thì đổi được.`;
-  }
-  if (previous) {
-    const p = previous.date;
-    const years = m.date.getUTCFullYear() - p.getUTCFullYear();
-    if (years === 0) return `Năm dương ${m.date.getUTCFullYear()} có hai lần giỗ này, vì năm âm ngắn hơn năm dương.`;
-    if (years === 2) return `Năm dương ${p.getUTCFullYear() + 1} không có lần giỗ này: lần trước rơi vào cuối năm ${p.getUTCFullYear()}, lần sau vào đầu năm ${m.date.getUTCFullYear()}.`;
-    const days = Math.round((m.date.getTime() - Date.UTC(p.getUTCFullYear() + 1, p.getUTCMonth(), p.getUTCDate())) / DAY);
-    if (days === 0) return 'Trùng ngày dương với năm trước.';
-    return `${days < 0 ? 'Sớm' : 'Muộn'} hơn năm trước ${Math.abs(days)} ngày.`;
-  }
-  return 'Bấm từng năm để xem ngày dương đổi ra sao.';
 }

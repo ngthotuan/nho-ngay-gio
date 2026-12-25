@@ -1,5 +1,6 @@
 // The wall calendar on the front page. The page already shows one date without this script.
-import { MONTHS, dayMonth, nextLeapMonth, note, upcoming, weekday } from './gio.js';
+// L holds the words of the page's language; build.mjs puts it in front of this file.
+import { nextLeapMonth, upcoming } from './gio.js';
 
 const root = document.querySelector('[data-lich]');
 if (root) {
@@ -41,16 +42,16 @@ if (root) {
     chosen = index;
     const m = dates[index];
     page.classList.toggle('chu-nhat', m.date.getUTCDay() === 0);
-    set('thang-duong', `Tháng ${m.date.getUTCMonth() + 1}`);
+    set('thang-duong', L.solarMonth(m.date));
     set('nam-duong', m.date.getUTCFullYear());
     set('so', m.date.getUTCDate());
-    set('thu', weekday(m.date));
-    set('ngay-am', `${m.lunarDay} tháng ${MONTHS[m.month - 1]}`);
-    set('nam-am', `năm ${m.yearName}`);
+    set('thu', L.weekday(m.date));
+    set('ngay-am', L.lunarDate(m.lunarDay, m.month));
+    set('nam-am', L.yearName(m.yearName));
     const spoken = document.createElement('span');
     spoken.className = 'chi-doc';
-    spoken.textContent = `${weekday(m.date)}, ${dayMonth(m.date)}/${m.date.getUTCFullYear()}. `;
-    noteLine.replaceChildren(spoken, note(m, dates[index - 1]));
+    spoken.textContent = `${L.fullDate(m.date)}. `;
+    noteLine.replaceChildren(spoken, L.note(m, dates[index - 1]));
     noteLine.classList.toggle('can-biet', unusual(m));
     list.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
   }
@@ -63,7 +64,7 @@ if (root) {
       ...dates.map((m, i) => {
         const button = document.createElement('button');
         button.type = 'button';
-        for (const [name, text] of [['nam', m.date.getUTCFullYear()], ['ngay-duong', dayMonth(m.date)], ['thu-nho', weekday(m.date)]]) {
+        for (const [name, text] of [['nam', m.date.getUTCFullYear()], ['ngay-duong', L.shortDate(m.date)], ['thu-nho', L.shortWeekday(m.date)]]) {
           const span = document.createElement('span');
           span.className = name;
           span.textContent = text;
@@ -85,7 +86,7 @@ if (root) {
       const month = nextLeapMonth(table, 10, today);
       if (!month) return;
       button.dataset.thu = `10/${month}`;
-      button.textContent = `Xem ngày 10 tháng ${MONTHS[month - 1]}`;
+      button.textContent = L.seeDay(10, month);
     }
     const [askedDay, askedMonth] = button.dataset.thu.split('/').map(Number);
     if (!upcoming(table, askedDay, askedMonth, today, count).some(unusual)) return;

@@ -15,7 +15,8 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
 body { margin: 0; background: var(--background); color: var(--text); font: 400 1.125rem/1.72 var(--chu); overflow-x: hidden; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
-h1, h2 { font-family: var(--tieu-de); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+/* Long words (English, German) must still fit a narrow screen with large text. */
+h1, h2 { font-family: var(--tieu-de); font-weight: 700; line-height: 1.3; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
 h2 { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.75rem); }
 h3 { font-weight: 600; font-size: 1.25rem; line-height: 1.5; }
 p, li { text-wrap: pretty; }
@@ -34,15 +35,27 @@ main > section { padding: var(--khoang) max(var(--le), calc((100% - var(--rong))
 .nho { font-size: 1.0625rem; color: var(--text-secondary); }
 
 /* ---------- Header and footer ---------- */
-.dau-trang { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 20px max(var(--le), calc((100% - var(--rong)) / 2)); background: var(--active); color: var(--on-active); }
+.dau-trang { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 20px max(var(--le), calc((100% - var(--rong)) / 2)); background: var(--active); color: var(--on-active); }
 .dau-trang a { color: inherit; text-decoration: none; }
 .dau-trang :focus-visible, .tuong :focus-visible, .rieng :focus-visible { outline-color: var(--on-active); }
 .ten-app { display: inline-flex; align-items: center; gap: 12px; font: 700 1.25rem/1.4 var(--tieu-de); }
 .ten-app img { border-radius: 11px; }
-.dau-trang nav { display: flex; gap: 8px 28px; }
+.dau-trang nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 .dau-trang nav a { padding: 10px 0; }
 .ngan { display: none; }
 .dau-trang nav a:hover, .dau-trang nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+/* The language menu opens without JavaScript and hangs from the header, so it cannot leave the screen. */
+.ngon-ngu summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px; border: 2px solid currentColor; border-radius: 10px; cursor: pointer; list-style: none; }
+.ngon-ngu summary::-webkit-details-marker { display: none; }
+.ngon-ngu summary::after { content: ''; width: 7px; height: 7px; margin: -4px 2px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ngon-ngu[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+/* A closed menu takes no room: Chrome otherwise lays it out from the wrong box. */
+.ngon-ngu:not([open]) ul { display: none; }
+.ngon-ngu ul { position: absolute; right: var(--le); top: calc(100% - 10px); z-index: 8; display: grid; min-width: min(14rem, 100% - 2 * var(--le)); margin: 0; padding: 8px; list-style: none; border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 16px 32px -8px rgb(0 0 0 / 0.45); }
+.dau-trang .ngon-ngu ul a { display: block; min-height: 44px; padding: 8px 14px; border-radius: 8px; }
+.dau-trang .ngon-ngu ul a:focus-visible { outline-color: var(--accent); outline-offset: -3px; }
+.dau-trang .ngon-ngu ul a[aria-current] { font-weight: 600; }
+.ghi-anh { font-style: italic; }
 .cuoi-trang { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 48px; padding: 56px max(var(--le), calc((100% - var(--rong)) / 2)); background: var(--surface-highlight); font-size: 1.0625rem; }
 .cuoi-trang a, .rieng > p a { display: inline-block; padding: 9px 0; }
 .ve-trang { grid-column: 1 / -1; max-width: 48rem; color: var(--text-secondary); }
@@ -53,8 +66,8 @@ main > .tuong {
   column-gap: clamp(40px, 7vw, 112px); row-gap: 40px; padding-top: clamp(28px, 4vw, 56px);
   background: var(--active); color: var(--on-active);
 }
-.mo-dau { display: grid; gap: 24px; justify-items: start; }
-h1 { font-size: clamp(2rem, 1.2rem + 3.3vw, 3.75rem); line-height: 1.26; }
+.mo-dau { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: start; }
+h1 { font-size: min(clamp(2rem, 1.2rem + 3.3vw, 3.75rem), 12.5vw); line-height: 1.26; }
 h1 span { display: block; }
 .mo-dau > p { font-size: 1.25rem; max-width: 34rem; }
 .nut { display: inline-block; padding: 14px 28px; border-radius: 12px; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--on-accent); }
@@ -67,13 +80,13 @@ a.nut:hover { background: #75301c; }
 .dinh { position: absolute; top: 15px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f4e9d8, #8c7a6b 70%); box-shadow: 0 3px 5px rgb(0 0 0 / 0.45); }
 /* The leaves still to come show as edges under the top one. */
 .tap { position: relative; padding: 0 10px 22px; background: var(--accent); border-radius: 0 0 10px 10px; box-shadow: 0 34px 50px -18px rgb(0 0 0 / 0.55), 0 8px 14px rgb(0 0 0 / 0.25); }
-.to { position: relative; text-align: center; display: grid; justify-items: center; padding: 18px 24px 24px; background: var(--surface); color: var(--active); border-top: 7px solid #5e2716; box-shadow: 0 3px 0 #efe4d2, 0 4px 0 #cdb998, 0 7px 0 #efe4d2, 0 8px 0 #cdb998, 0 11px 0 #efe4d2, 0 12px 0 #cdb998; }
+.to { position: relative; text-align: center; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 18px 24px 24px; background: var(--surface); color: var(--active); border-top: 7px solid #5e2716; box-shadow: 0 3px 0 #efe4d2, 0 4px 0 #cdb998, 0 7px 0 #efe4d2, 0 8px 0 #cdb998, 0 11px 0 #efe4d2, 0 12px 0 #cdb998; }
 .to.roi { position: absolute; inset: 0 10px auto; z-index: 2; pointer-events: none; transform-origin: 85% 0; box-shadow: 0 18px 30px rgb(0 0 0 / 0.3); border-top-color: transparent; background-clip: padding-box; }
 .dau-to { display: flex; flex-wrap: wrap; justify-content: space-between; width: 100%; font-weight: 600; font-size: 1.25rem; }
 .so { font: 700 200px/1.06 var(--tieu-de); font-variant-numeric: lining-nums; letter-spacing: -0.03em; }
-.thu { font: 700 1.875rem/1.35 var(--tieu-de); }
+.thu { font: 700 1.875rem/1.35 var(--tieu-de); font-size: min(1.875rem, 10vw); }
 .to.chu-nhat { color: #b3261e; }
-.am { display: grid; justify-items: center; width: 100%; margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--divider); color: var(--text); line-height: 1.5; }
+.am { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: 100%; margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--divider); color: var(--text); line-height: 1.5; }
 .ngay-am { font-weight: 600; font-size: 1.375rem; }
 
 .tra-ngay { display: grid; gap: 18px; align-content: start; max-width: 36rem; }
@@ -141,7 +154,7 @@ main > .xem-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0,
 .hai-cot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(40px, 6vw, 96px); margin: 40px 0 32px; }
 .hai-cot ul { display: grid; gap: 16px; align-content: start; padding-left: 1.2em; }
 .hai-cot > div { display: grid; gap: 14px; align-content: start; }
-.ket { display: grid; justify-items: center; gap: 28px; text-align: center; }
+.ket { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 28px; text-align: center; }
 .ket .tai-ve { justify-content: center; }
 .ket .sap-co { color: var(--accent); }
 
