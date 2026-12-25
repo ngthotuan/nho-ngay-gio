@@ -1,0 +1,16 @@
+{
+  "name": "nho-ngay-gio-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node tools/sync-from-app.mjs",
+    "build": "node build.mjs",
+    "check": "node tools/check.mjs",
+    "check:browser": "node tools/browser-check.mjs",
+    "test": "npm run build && npm run check && npm run check:browser",
+    "release": "npm run build && node tools/check.mjs --release && npm run check:browser"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

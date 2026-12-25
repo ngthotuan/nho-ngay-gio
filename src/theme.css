@@ -1,0 +1,17 @@
+/* From the app by tools/sync-from-app.mjs. */
+:root {
+  --background: #FBF6EE;
+  --surface: #FFFFFF;
+  --surface-highlight: #F4E9D8;
+  --text: #2B211C;
+  --text-secondary: #5C4B40;
+  --accent: #8A3B24;
+  --on-accent: #FFFFFF;
+  --active: #23473D;
+  --on-active: #FFF6E6;
+  --danger: #9F1D1D;
+  --danger-surface: #FCEDEA;
+  --border: #8C7A6B;
+  --divider: #E3D5C0;
+  --scrim: #2B211C;
+}
