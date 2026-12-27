@@ -351,6 +351,8 @@ write('style.css', read('src/theme.css') + read('src/style.css'));
 const plain = (file) => read(file).replace(/^import .*$/gm, '').replace(/^export /gm, '');
 for (const t of languages) write(`app-${t.code}.js`, `(() => {\nconst L = (${t.calendar})();\n${plain('src/gio.js')}\n${plain('src/app.js')}\n})();\n`);
 write('email.js', read('src/email.js'));
+// The app reads this to learn about new versions. Copied byte for byte; tools/check.mjs checks it.
+cpSync(path.join(HERE, 'app-version.json'), path.join(OUT, 'app-version.json'));
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n`);
 const alternate = (key) => [...languages.map((l) => [l.code, l]), ['x-default', fallback]].map(([code, l]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${siteUrl}${route(l, key)}"/>`).join('');
 const entries = languages.flatMap((t) => PAGE_KEYS.map((key) => `  <url><loc>${siteUrl}${route(t, key)}</loc>${alternate(key)}</url>`));

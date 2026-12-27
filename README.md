@@ -14,6 +14,61 @@ Trang tĩnh, không cookie, không tải gì từ nơi khác, không cần cài 
 
 Hai địa chỉ cũ `/chinh-sach-rieng-tu.html` và `/ho-tro.html` vẫn mở đủ nội dung (không chuyển hướng), vì Google Play và ứng dụng 1.0.0 đang trỏ tới đó. `npm run check` báo lỗi nếu mất.
 
+## Quản lý phiên bản
+
+Ứng dụng (từ 1.5.0) đọc file [`app-version.json`](app-version.json) ở địa chỉ <https://ngthotuan.github.io/nho-ngay-gio/app-version.json> để biết có cần báo người dùng cập nhật không. Người dùng bản 1.4.0 trở về trước không đọc file này.
+
+**Thứ tự bắt buộc: bản mới đã hiện trên Google Play rồi mới đổi file.** Đổi sớm thì người dùng bị nhắc hoặc bị chặn mà chưa có gì để cập nhật. Phát hành dần theo phần trăm thì chờ đủ 100%, rồi chờ thêm vài giờ.
+
+### Sửa file nào
+
+Chỉ sửa `app-version.json`. Sửa ngay trên GitHub được: mở file, bấm hình cây bút, sửa, bấm **Commit changes** vào nhánh `main`. Sau đó mở tab **Actions** và đợi lượt **Site** chạy xong:
+
+- Dấu xanh: đã đăng.
+- Dấu đỏ: chưa đăng, file cũ trên web giữ nguyên. Mở lượt đó, xem bước `npm run check`; lỗi ghi rõ dòng nào sai.
+
+Mỗi dòng trong `releases` là một phiên bản, xếp từ cũ đến mới. `android` và `ios` tách riêng. Cứ thêm dòng mới ở cuối, giữ lại các dòng cũ.
+
+### Ba mức của `update`
+
+| Mức | Người đang dùng bản cũ hơn sẽ thấy |
+|---|---|
+| `none` | Không nhắc gì |
+| `remind` | Lời nhắc ở màn chính, mỗi lần mở ứng dụng; bấm "Để sau" thì dùng tiếp trong lần đó |
+| `force` | Màn cập nhật hiện đầu tiên; phải cập nhật mới vào được ứng dụng |
+
+Không nhắc:
+
+```json
+{ "version": "1.6.0", "update": "none" }
+```
+
+Nhắc, kèm lời ghi chú:
+
+```json
+{ "version": "1.6.0", "update": "remind", "note": { "vi": "Thêm lịch in khổ lớn.", "en": "Adds a large printable calendar." } }
+```
+
+Buộc cập nhật (chỉ dùng khi thật cần, ví dụ bản cũ tính sai ngày). Ai không cập nhật được (máy hết chỗ, không vào được Google Play) thì không mở được ứng dụng, kể cả để xem danh sách, cho tới khi bạn rút lại:
+
+```json
+{ "version": "1.6.1", "update": "force", "note": { "vi": "Sửa lỗi quan trọng, xin cập nhật.", "en": "An important fix. Please update." } }
+```
+
+Giữa các dòng phải có dấu phẩy, dòng cuối thì không.
+
+Ứng dụng xét **mọi bản mới hơn bản đang dùng** và lấy mức mạnh nhất. Ví dụ 1.6.0 là `force`, 1.7.0 là `none`: máy đang ở 1.5.0 vẫn bị buộc cập nhật.
+
+`note` không bắt buộc; đã ghi thì đủ cả `vi` và `en`, mỗi bên tối đa 200 ký tự, chỉ là chữ thường. Ứng dụng hiện lời của bản mới nhất có `note`.
+
+### Rút lại
+
+Đổi mức của dòng đó thành `none` (hoặc xóa dòng, nhớ xóa dấu phẩy thừa), rồi commit như trên.
+
+### Khi nào có hiệu lực
+
+GitHub đăng trong vài phút và có thể giữ bản cũ thêm khoảng 10 phút. Ứng dụng đọc file khi mở, và khi quay lại nếu lần đọc trước đã quá 30 phút. Người đang bị chặn nhầm chỉ cần đóng hẳn rồi mở lại ứng dụng. Máy không có mạng thì không bị buộc. iPhone chưa có địa chỉ App Store trong ứng dụng nên hiện chưa nhắc, chưa buộc.
+
 ## Tự động
 
 Mỗi lần đẩy lên `main`, GitHub Actions dựng trang, kiểm rồi đăng lên GitHub Pages. Kiểm không đạt thì không đăng, trang cũ giữ nguyên. Pull request chỉ dựng và kiểm.
@@ -26,6 +81,7 @@ Mỗi lần đẩy lên `main`, GitHub Actions dựng trang, kiểm rồi đăng
 | Email liên hệ | Settings, Secrets and variables, Actions, secret `PUBLISHER_EMAIL`, rồi chạy lại workflow Site |
 | Lời, đường dẫn, cách ghi ngày của một ngôn ngữ | `src/lang/<mã>.mjs` |
 | Khung và bố cục chung | `build.mjs` |
+| Nhắc hoặc buộc cập nhật ứng dụng | `app-version.json`, xem mục Quản lý phiên bản |
 | Kiểu dáng | `src/style.css` |
 | Màu, ảnh, video, bảng ngày âm, lời chính sách (`src/policy/`) | lấy từ ứng dụng bằng `npm run sync` |
 

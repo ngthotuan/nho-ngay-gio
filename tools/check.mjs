@@ -7,6 +7,7 @@ import { memorial } from '../src/gio.js';
 import { appPath, config, missing } from '../src/config.mjs';
 import { PAGE_KEYS, fallback, languages, own, route } from '../src/lang/load.mjs';
 import { appSource, policySource } from './app-source.mjs';
+import { checkAppVersion } from './app-version.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..');
 const DOCS = path.join(SITE, 'dist');
@@ -107,6 +108,11 @@ if (existsSync(path.join(APP, 'src/domain'))) {
     if (config.publisher[key] && config.publisher[key] !== publisher[key]) problems.push(`publisher.${key} differs from the app`);
   }
 } else console.log('app not found: dates and policy not compared');
+
+const versions = readFileSync(path.join(SITE, 'app-version.json'), 'utf8');
+problems.push(...checkAppVersion(versions).map((p) => `app-version.json, ${p}`));
+const published = path.join(DOCS, 'app-version.json');
+if (!existsSync(published) || readFileSync(published, 'utf8') !== versions) problems.push('dist/app-version.json is not the source file: run npm run build');
 
 const lastYear = Math.max(...Object.keys(JSON.parse(readFileSync(path.join(SITE, 'src/lich-am.json'), 'utf8'))).map(Number));
 if (lastYear - new Date().getFullYear() < 7) problems.push('the month table is about to run out: raise calendarYears and sync');

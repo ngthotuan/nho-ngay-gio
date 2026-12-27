@@ -7,7 +7,7 @@ import path from 'node:path';
 import { config } from '../src/config.mjs';
 
 const DIST = path.resolve(import.meta.dirname, '../dist');
-const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', mp4: 'video/mp4', xml: 'application/xml', txt: 'text/plain' };
+const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', mp4: 'video/mp4', xml: 'application/xml', json: 'application/json', txt: 'text/plain' };
 export const base = new URL(config.siteUrl).pathname;
 
 export async function serve(port = 0) {
