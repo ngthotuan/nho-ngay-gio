@@ -133,7 +133,7 @@ const options = (items, chosen) =>
 
 function homeBody(t, link) {
   const cal = t.calendar();
-  const { hero: h, yearPicture: y, reminders: r, cases: c, film: f, privacyTeaser: p, closing } = t;
+  const { hero: h, yearPicture: y, reminders: r, family: fm, cases: c, film: f, privacyTeaser: p, closing } = t;
   const image = (name, alt, more = '') => {
     const { width, height } = webpSize(asset(t, 'img', name));
     return `<img src="${link(asset(t, 'img', name))}" width="${width}" height="${height}" alt="${esc(alt)}" loading="lazy" decoding="async"${more}>`;
@@ -205,6 +205,13 @@ function homeBody(t, link) {
   </ol>
 </section>`;
 
+  const family = `<section class="ca-nha">
+  <h2>${fm.title}</h2>
+  <dl>
+    ${fm.items.map(({ title, text }) => `<div><dt>${title}</dt><dd>${text}</dd></div>`).join('\n    ')}
+  </dl>
+</section>`;
+
   const one = ({ title, text }, more = '') => `<div>
       <dt>${title}</dt>
       <dd><p>${text}</p>${more}</dd>
@@ -252,7 +259,7 @@ function homeBody(t, link) {
   <p>${closing.help(link(route(t, 'support')))}</p>
 </section>`;
 
-  return [hero, yearPicture, reminderSection, cases, film, privacy, end].join('\n\n');
+  return [hero, yearPicture, reminderSection, family, cases, film, privacy, end].join('\n\n');
 }
 
 // ---------------------------------------------------------------- Policy page

@@ -130,6 +130,13 @@ main > .nhac { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6f
 .tu-ai { display: flex; align-items: center; gap: 8px; font-size: 1rem; color: var(--text-secondary); }
 .tu-ai img { border-radius: 50%; }
 
+/* ---------- For the family ---------- */
+main > .ca-nha { background: var(--surface-highlight); }
+.ca-nha h2 { max-width: 20em; }
+.ca-nha dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 clamp(40px, 6vw, 96px); margin-top: 48px; }
+.ca-nha dl > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; padding: 28px 0; border-top: 2px solid var(--border); }
+.ca-nha dt { font: 700 1.5rem/1.45 var(--tieu-de); color: var(--accent); text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+
 /* ---------- Hard cases ---------- */
 .ca-kho h2 { max-width: 20em; }
 .ca-kho dl { margin-top: 48px; }
