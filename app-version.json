@@ -3,7 +3,8 @@
   "android": {
     "releases": [
       { "version": "1.4.0", "update": "none" },
-      { "version": "1.5.0", "update": "none" }
+      { "version": "1.5.0", "update": "none" },
+      { "version": "1.6.0", "update": "none" }
     ]
   },
   "ios": {
