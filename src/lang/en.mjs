@@ -55,7 +55,7 @@ export default {
     support: `Support - ${NAME}`,
   },
   descriptions: {
-    home: 'Enter a death anniversary (giỗ) once, by the lunar date. Get a reminder every year, share a giỗ calendar with your family, and see the lunar month and a prayer. For Android and iPhone, no account.',
+    home: 'Enter a death anniversary (giỗ) once, by the lunar date. Get a reminder every year, share a giỗ calendar and invitations, get reminders of family observances, and see the lunar month and a prayer. For Android and iPhone, no account.',
     privacy: `What the ${NAME} app stores, where it stores it, and how to delete it.`,
     support: `What to do when a reminder does not appear, and how to move, restore or delete your list in ${NAME}.`,
   },
@@ -87,7 +87,7 @@ export default {
 
   hero: {
     title: ['One death anniversary,', 'a different date', 'every year'],
-    lead: `${APP} is Vietnamese for “remember the day of the giỗ”. Enter the lunar date once. The app finds the solar date for every year, reminds you ahead of time, makes a calendar picture for the whole family and lets relatives get the same reminders. In English or Vietnamese, for Android and iPhone.`,
+    lead: `${APP} is Vietnamese for “remember the day of the giỗ”. Enter the lunar date once. The app finds the solar date for every year, reminds you ahead of time, makes a calendar picture for the whole family and lets relatives get the same reminders. It can also remind you of other family days and make an invitation to the memorial meal. In English or Vietnamese, for Android and iPhone.`,
     tryIt: 'Try your family’s death anniversary (giỗ), by the lunar date',
     day: 'Day',
     month: 'month',
@@ -105,7 +105,7 @@ export default {
 
   reminders: {
     title: 'Seven days ahead to prepare, one day ahead so no one forgets',
-    text: ['And one more on the morning of the day. Reminders come at 7 a.m. by your phone’s clock, wherever you live; you can change the time and turn each one on or off.', 'You can also turn on reminders for the new moon (1st) and the full moon (15th). Families in recent mourning are reminded of the 49th and 100th days, once the solar date of passing is entered.'],
+    text: ['And one more on the morning of the day. Reminders come at 7 a.m. by your phone’s clock, wherever you live; you can change the time and turn each one on or off.', 'You can also turn on reminders for the new moon (1st) and the full moon (15th). Families in recent mourning are reminded of the 49th and 100th days, once the solar date of passing is entered.', 'Family observances, such as Kitchen Gods’ Day, the year-end offering or Vu Lan, are reminded too once you turn them on.'],
     example: 'Example reminders in February 2027',
     weekBefore: 'In 7 days: giỗ of Paternal grandfather',
     dayBefore: 'Tomorrow: giỗ of Paternal grandfather',
@@ -121,6 +121,9 @@ export default {
       { title: 'A prayer for the anniversary', text: 'A prayer in Vietnamese with the name and date filled in, in large text. You can edit it to follow your family’s custom.' },
       { title: 'Preparations', text: 'List the offerings, the things to do and who will do them, then send it to the family group. Use it again next year.' },
       { title: 'The 49th and 100th days', text: 'For families in recent mourning, once the solar date of passing is entered. You can turn these off in Settings.' },
+      { title: 'Family observances', text: 'Turn on reminders for Kitchen Gods’ Day, the year-end offering, Lunar New Year’s Eve, Vu Lan and other yearly days, or add your own. Some of them can be moved to the day your family keeps.' },
+      { title: 'Good hours and a day finder', text: 'Anniversaries and observance days show the hoàng đạo hours. Find a day by the conditions you choose, such as hoàng đạo days or weekends. From the traditional calendar, for reference only.' },
+      { title: 'Invitations', text: 'Fill in the time, the place and your message, then send a large-text invitation card to the family group.' },
     ],
   },
 
@@ -143,7 +146,7 @@ export default {
 
   privacyTeaser: {
     title: 'Your family’s list stays on your phone',
-    points: ['No account, no ads, no tracking.', 'The app never sends your list anywhere by itself. A calendar picture, a backup file, a list for family or a preparations message leaves the phone only when you share it.', 'Dates are worked out and reminders are set on the phone, with no network needed.'],
+    points: ['No account, no ads, no tracking.', 'The app never sends your list anywhere by itself. A calendar picture, a backup file, a list for family, a preparations message or an invitation leaves the phone only when you share it.', 'Dates are worked out and reminders are set on the phone, with no network needed.'],
     before: 'Good to know before you start',
     warnings: [
       'We keep no copy of your list, so please back it up to a file in case the phone is lost. That file and a list sent to family are not encrypted; keep them somewhere you trust and send them only to family.',
@@ -185,6 +188,10 @@ export default {
         id: 'early-rites', q: 'The 49th and 100th days do not appear',
         a: `<p>These two days need the solar date of death: open that person, tap <b>Edit</b> and enter the solar date. In <b>Settings</b>, <b>Remind me of the 49th and 100th days</b> must be on. A day that has passed is no longer shown.</p>`,
       },
+      observances: {
+        id: 'observances', q: 'Turning observances on or off, or changing their day',
+        a: `<p>Go to <b>Settings</b> and tap <b>Choose what to be reminded of</b>. You are reminded only of those that are on. Where the day can be changed, <b>Change the day</b> appears once it is on. The built-in ones cannot be deleted, only turned off; for one you added, tap <b>Edit the observance</b>, then <b>Delete this observance</b>.</p>`,
+      },
       otherDate: {
         id: 'different-date', q: 'The date differs from your family’s custom',
         a: `<p>First check the lunar date you entered. When a month has no day 30, the app uses day 29. When a year has one month twice, the app uses the regular month; open that person and tap <b>Edit</b> to change it.</p><p>The app follows the Vietnamese lunar calendar, worked out for Vietnam, wherever you live. In a few years it differs from the Chinese calendar.</p><p>If it still looks wrong, send us the lunar date or the solar date of the death, and the date the app shows.</p>`,
@@ -194,7 +201,8 @@ export default {
         a: `<ol>
     <li>On the old phone, go to <b>Settings</b>, tap <b>Back up to a file</b> and send the file to yourself.</li>
     <li>On the new phone, download the file, open the app, go to <b>Settings</b> and tap <b>Restore from a file</b>.</li></ol>
-    <p>This works between Android and iPhone. Restoring replaces the whole list on the phone. The file is not encrypted: please do not send it to a large group.</p>`,
+    <p>This works between Android and iPhone. Restoring replaces the whole list on the phone. The file is not encrypted: please do not send it to a large group.</p>
+    <p>Once you have turned on, moved or added an observance, new backup files need version 1.6 or later to open. Restoring such a file also replaces the observances on the phone.</p>`,
       },
       receiveList: {
         id: 'family-list', q: 'Sending and receiving a family list',
@@ -206,7 +214,7 @@ export default {
       },
       wrongRestore: {
         id: 'wrong-restore', q: 'You restored or added the wrong list',
-        a: `<p>Go to <b>Settings</b> and tap <b>Get back an earlier list</b>. The app keeps the old list before a restore and before adding a list from family, up to the 5 most recent.</p>`,
+        a: `<p>Go to <b>Settings</b> and tap <b>Get back an earlier list</b>. The app keeps the old list before a restore and before adding a list from family, up to the 5 most recent. From version 1.6, a kept list also holds your family observances.</p>`,
       },
       lostPhone: {
         id: 'lost-phone', q: 'You lost the phone or removed the app',
@@ -219,6 +227,7 @@ export default {
       deleteData: {
         id: 'delete-data', q: 'Deleting your data',
         a: `<p>To delete one person: open that person and tap <b>Delete this anniversary</b>. The preparations for that person are deleted too.</p>
+    <p>To delete an observance you added: open it and tap <b>Delete this observance</b>. The place and sender remembered for invitations are deleted when you turn remembering off.</p>
     <p>To delete everything on Android: in the phone’s settings choose Apps, ${APP}, Storage, then Clear data; or remove the app. The names may differ a little from phone to phone.</p>
     <p>To delete everything on iPhone: delete the ${APP} app from the phone. If there is a copy in an iCloud or computer backup, please delete it there.</p>
     <p>We hold none of your data, so there is nothing for us to delete. Please delete pictures, files and messages you have sent where you sent them.</p>`,

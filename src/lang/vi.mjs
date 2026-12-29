@@ -54,7 +54,7 @@ export default {
     support: `Hỗ trợ - ${NAME}`,
   },
   descriptions: {
-    home: 'Ghi ngày giỗ theo âm lịch một lần, được nhắc trước mỗi năm, gửi lịch giỗ cho gia đình, xem lịch tháng âm dương và bài khấn. Cho Android và iPhone, không cần tài khoản.',
+    home: 'Ghi ngày giỗ theo âm lịch một lần, được nhắc trước mỗi năm, gửi lịch giỗ và thiệp mời cho gia đình, nhắc lễ trong năm, xem lịch tháng âm dương và bài khấn. Cho Android và iPhone, không cần tài khoản.',
     privacy: `Ứng dụng ${NAME} lưu những gì, ở đâu, và cách xóa.`,
     support: `Cách xử lý khi không thấy lời nhắc, đổi máy, khôi phục và xóa dữ liệu trong ${NAME}.`,
   },
@@ -88,7 +88,7 @@ export default {
 
   hero: {
     title: ['Cùng một ngày giỗ,', 'mỗi năm rơi vào', 'một ngày khác'],
-    lead: `Ghi ngày âm một lần. ${NAME} tính ngày dương cho từng năm, nhắc trước khi đến giỗ, làm sẵn lịch giỗ để gửi cả nhà và gửi được danh sách để người thân cùng được nhắc. Dành cho Android và iPhone.`,
+    lead: `Ghi ngày âm một lần. ${NAME} tính ngày dương cho từng năm, nhắc trước khi đến giỗ, làm sẵn lịch giỗ để gửi cả nhà và gửi được danh sách để người thân cùng được nhắc. Nhắc được cả lễ trong năm và làm được thiệp mời giỗ. Dành cho Android và iPhone.`,
     tryIt: 'Thử với ngày giỗ nhà mình, theo âm lịch',
     day: 'Ngày',
     month: 'tháng',
@@ -106,7 +106,7 @@ export default {
 
   reminders: {
     title: 'Trước bảy ngày để lo liệu, trước một ngày để khỏi quên',
-    text: ['Và một lời nhắc vào sáng ngày giỗ. Mặc định nhắc lúc 7 giờ sáng; bạn đổi được giờ, bật tắt từng lần nhắc.', 'Có thể bật thêm nhắc ngày rằm và mùng một. Nhà mới có tang được nhắc lễ 49 ngày và 100 ngày khi đã nhập ngày dương lúc mất.'],
+    text: ['Và một lời nhắc vào sáng ngày giỗ. Mặc định nhắc lúc 7 giờ sáng; bạn đổi được giờ, bật tắt từng lần nhắc.', 'Có thể bật thêm nhắc ngày rằm và mùng một. Nhà mới có tang được nhắc lễ 49 ngày và 100 ngày khi đã nhập ngày dương lúc mất.', 'Lễ trong năm của nhà, như ông Công ông Táo, tất niên hay Vu Lan, cũng được nhắc khi bạn bật.'],
     example: 'Ví dụ các lời nhắc trong tháng 2 năm 2027',
     // The words of the three reminders are the app's own.
     weekBefore: 'Còn 7 ngày nữa là giỗ Ông nội',
@@ -123,6 +123,9 @@ export default {
       { title: 'Bài khấn ngày giỗ', text: 'Bài khấn điền sẵn tên và ngày, chữ to để đọc, sửa được theo lệ nhà mình.' },
       { title: 'Chuẩn bị giỗ', text: 'Ghi đồ cúng, việc cần làm, ai lo việc gì, rồi gửi vào nhóm gia đình. Năm sau dùng lại.' },
       { title: 'Lễ 49 ngày và 100 ngày', text: 'Dành cho nhà mới có tang, khi đã nhập ngày dương lúc mất. Tắt được trong Cài đặt.' },
+      { title: 'Lễ trong năm của nhà', text: 'Chọn để được nhắc ông Công ông Táo, tất niên, giao thừa, Rằm tháng Giêng, Vu Lan và các lễ khác, hoặc thêm lễ riêng. Một số lễ đổi được ngày theo lệ nhà mình.' },
+      { title: 'Giờ đẹp và tìm ngày', text: 'Ngày giỗ, ngày lễ có ghi giờ hoàng đạo. Tìm ngày theo điều kiện bạn chọn, như ngày hoàng đạo hay cuối tuần. Theo lịch cổ truyền, để tham khảo.' },
+      { title: 'Thiệp mời giỗ', text: 'Ghi giờ, địa điểm, lời mời rồi gửi tấm thiệp chữ to vào nhóm gia đình.' },
     ],
   },
 
@@ -145,7 +148,7 @@ export default {
 
   privacyTeaser: {
     title: 'Danh sách của gia đình ở lại trên điện thoại của bạn',
-    points: ['Không cần tài khoản, không quảng cáo, không theo dõi.', 'Ứng dụng không tự gửi danh sách đi đâu. Ảnh lịch, file sao lưu, file gửi người thân và tin nhắn chuẩn bị giỗ chỉ được gửi khi chính bạn chia sẻ.', 'Ngày giỗ được tính và nhắc ngay trên máy, không cần mạng.'],
+    points: ['Không cần tài khoản, không quảng cáo, không theo dõi.', 'Ứng dụng không tự gửi danh sách đi đâu. Ảnh lịch, file sao lưu, file gửi người thân, tin nhắn chuẩn bị giỗ và thiệp mời chỉ được gửi khi chính bạn chia sẻ.', 'Ngày giỗ được tính và nhắc ngay trên máy, không cần mạng.'],
     before: 'Nên biết trước khi dùng',
     warnings: [
       'Chúng tôi không giữ bản nào của danh sách, nên xin sao lưu ra file để phòng khi mất máy. File này và file gửi người thân không được mã hóa, xin cất ở nơi tin cậy và chỉ gửi cho người trong nhà.',
@@ -188,6 +191,10 @@ export default {
         id: 'le-49-100', q: 'Không thấy lễ 49 ngày, 100 ngày',
         a: `<p>Hai lễ này chỉ tính được khi đã nhập ngày dương lúc mất: mở người đó, bấm <b>Sửa</b> rồi nhập ngày dương. Trong <b>Cài đặt</b>, mục <b>Nhắc lễ 49 ngày và 100 ngày</b> phải đang bật. Lễ đã qua thì không hiện nữa.</p>`,
       },
+      observances: {
+        id: 'le-trong-nam', q: 'Bật, tắt hoặc đổi ngày lễ trong năm',
+        a: `<p>Vào <b>Cài đặt</b>, bấm <b>Chọn lễ để nhắc</b>. Lễ chỉ được nhắc khi đang bật. Lễ nào đổi được ngày thì khi bật có nút <b>Đổi ngày</b>. Các lễ có sẵn không xóa được, chỉ tắt; lễ tự thêm thì bấm <b>Sửa lễ</b> rồi <b>Xóa lễ này</b>.</p>`,
+      },
       otherDate: {
         id: 'sai-ngay', q: 'Ngày giỗ khác với lệ của nhà',
         a: `<p>Xem lại ngày âm đã nhập trước. Tháng không có ngày 30 thì ứng dụng tính ngày 29. Năm có hai tháng giống nhau, ứng dụng tính theo tháng thường; bạn mở người đó, bấm <b>Sửa</b> để đổi.</p><p>Vẫn thấy sai, xin gửi cho chúng tôi ngày âm hoặc ngày dương lúc mất, và ngày ứng dụng đang hiện.</p>`,
@@ -197,7 +204,8 @@ export default {
         a: `<ol>
     <li>Trên máy cũ, vào <b>Cài đặt</b>, bấm <b>Sao lưu ra file</b>, rồi gửi file cho chính mình.</li>
     <li>Trên máy mới, tải file về, mở ứng dụng, vào <b>Cài đặt</b>, bấm <b>Khôi phục từ file</b>.</li></ol>
-    <p>Cách này dùng được giữa Android và iPhone. Khôi phục sẽ thay toàn bộ danh sách đang có. File không được mã hóa: xin đừng gửi vào nhóm đông người.</p>`,
+    <p>Cách này dùng được giữa Android và iPhone. Khôi phục sẽ thay toàn bộ danh sách đang có. File không được mã hóa: xin đừng gửi vào nhóm đông người.</p>
+    <p>Khi đã bật, đổi ngày hoặc thêm lễ trong năm, file sao lưu mới cần ứng dụng từ bản 1.6 để mở. Khôi phục file đó thì lễ trên máy cũng được thay theo file.</p>`,
       },
       receiveList: {
         id: 'nhan-danh-sach', q: 'Gửi và nhận danh sách của người thân',
@@ -209,7 +217,7 @@ export default {
       },
       wrongRestore: {
         id: 'lay-lai', q: 'Khôi phục hoặc thêm nhầm danh sách',
-        a: `<p>Vào <b>Cài đặt</b>, bấm <b>Lấy lại danh sách trước đây</b>. Ứng dụng giữ lại danh sách cũ trước khi khôi phục hoặc trước khi thêm danh sách người thân gửi, tối đa 5 bản gần nhất.</p>`,
+        a: `<p>Vào <b>Cài đặt</b>, bấm <b>Lấy lại danh sách trước đây</b>. Ứng dụng giữ lại danh sách cũ trước khi khôi phục hoặc trước khi thêm danh sách người thân gửi, tối đa 5 bản gần nhất. Từ bản 1.6, bản giữ lại có cả lễ trong năm của nhà.</p>`,
       },
       lostPhone: {
         id: 'mat-may', q: 'Mất máy hoặc đã gỡ ứng dụng',
@@ -222,6 +230,7 @@ export default {
       deleteData: {
         id: 'xoa-du-lieu', q: 'Xóa dữ liệu',
         a: `<p>Xóa một người: mở người đó, bấm <b>Xóa ngày giỗ này</b>. Phần chuẩn bị giỗ của người đó cũng bị xóa.</p>
+    <p>Xóa lễ tự thêm: mở lễ đó, bấm <b>Xóa lễ này</b>. Địa điểm và người mời đã ghi nhớ cho thiệp mời: tắt mục ghi nhớ thì bị xóa.</p>
     <p>Xóa toàn bộ trên Android: vào cài đặt của điện thoại, chọn Ứng dụng, ${NAME}, Bộ nhớ, rồi Xóa dữ liệu; hoặc gỡ ứng dụng. Tên mục có thể hơi khác tùy máy.</p>
     <p>Xóa toàn bộ trên iPhone: xóa hẳn ứng dụng ${NAME} khỏi máy. Bản đã có trong sao lưu iCloud hoặc trên máy tính xin xóa ở nơi đó.</p>
     <p>Chúng tôi không giữ dữ liệu của bạn nên không có gì để xóa ở phía chúng tôi. Ảnh, file và tin nhắn bạn đã gửi đi, xin xóa tại nơi đã gửi.</p>`,
